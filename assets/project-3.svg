@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#221433"/>
+      <stop offset="1" stop-color="#0d0814"/>
+    </linearGradient>
+    <linearGradient id="acc3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d946ef"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <radialGradient id="gl3" cx="0.5" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#d946ef" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#d946ef" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#bg3)"/>
+  <circle cx="320" cy="150" r="280" fill="url(#gl3)"/>
+
+  <rect x="60" y="40" width="520" height="300" rx="16" fill="#151020" stroke="#382a4a" stroke-width="2"/>
+  <rect x="60" y="40" width="520" height="44" rx="16" fill="#1c1428"/>
+  <rect x="60" y="70" width="520" height="14" fill="#1c1428"/>
+  <circle cx="86" cy="62" r="6" fill="#ff5f57"/>
+  <circle cx="104" cy="62" r="6" fill="#febc2e"/>
+  <circle cx="122" cy="62" r="6" fill="#28c840"/>
+  <text x="320" y="66" font-family="Arial, sans-serif" font-size="13" fill="#7b6a8f" text-anchor="middle">prompt-x · ai generator</text>
+
+  <rect x="100" y="110" width="440" height="52" rx="14" fill="#1c1430" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="124" y="142" font-family="Arial, sans-serif" font-size="16" fill="#6f6f8a">Ask the AI to generate anything…</text>
+  <g transform="translate(496 122)">
+    <rect x="-14" y="-14" width="28" height="28" rx="10" fill="url(#acc3)"/>
+    <path d="M0 -6 l4 8 8 2-6 6 2 8-8-4-8 4 2-8-6-6 8-2Z" fill="#fff"/>
+  </g>
+
+  <rect x="100" y="180" width="440" height="120" rx="14" fill="#181226" stroke="#2c2044"/>
+  <circle cx="140" cy="212" r="22" fill="url(#acc3)"/>
+  <path d="M140 198 l5 9 10 2-7 8 2 10-10-5-10 5 2-10-7-8 10-2Z" fill="#fff"/>
+  <rect x="176" y="204" width="150" height="10" rx="5" fill="#8b5cf6" opacity="0.5"/>
+  <rect x="176" y="224" width="220" height="8" rx="4" fill="#3a3460"/>
+  <rect x="176" y="244" width="180" height="8" rx="4" fill="#3a3460"/>
+  <rect x="100" y="262" width="440" height="0" rx="0"/>
+
+  <rect x="124" y="266" width="116" height="22" rx="999" fill="#8b5cf6"/>
+  <text x="182" y="281" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Copy</text>
+  <rect x="256" y="266" width="116" height="22" rx="999" fill="none" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="314" y="281" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#d8b4fe" text-anchor="middle">Regenerate</text>
+</svg>

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============ SEO (EDIT ME) ============ -->
+  <title>Vikitha A S | AI/ML Student Portfolio</title>
+  <meta name="description" content="Portfolio of Vikitha A S, a 3rd-year AI/ML student and full-stack developer. Explore projects, skills, and experience built with Python, C and the web stack." />
+  <meta name="author" content="Vikitha A S" />
+  <meta name="keywords" content="Vikitha A S, AI, Machine Learning, Full-Stack, Python, C, Portfolio, Student" />
+  <meta property="og:title" content="Vikitha A S — AI/ML Student Portfolio" />
+  <meta property="og:description" content="AI/ML student portfolio showcasing projects, skills and experience." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0a12" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- ============ FONTS ============ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ SCROLL PROGRESS ============ -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="nav" id="nav">
+    <nav class="nav__inner container" aria-label="Primary">
+      <a href="#home" class="nav__brand" aria-label="Vikitha A S home">
+        <span class="nav__logo">V</span>
+        <span class="nav__name">Vikitha<span class="text-accent">.</span></span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a class="nav__link" href="#home">Home</a></li>
+        <li><a class="nav__link" href="#about">About</a></li>
+        <li><a class="nav__link" href="#skills">Skills</a></li>
+        <li><a class="nav__link" href="#projects">Projects</a></li>
+        <li><a class="nav__link" href="#experience">Experience</a></li>
+        <li><a class="nav__link" href="#achievements">Achievements</a></li>
+        <li><a class="nav__link" href="#contact">Contact</a></li>
+        <li class="nav__cta-wrap">
+          <a class="btn btn--sm btn--ghost" href="assets/resume.pdf" download="Vikitha-AS-Resume.pdf">Resume</a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero section-pad" id="home">
+      <div class="hero__glow hero__glow--one" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--two" aria-hidden="true"></div>
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <p class="hero__eyebrow">Hello, I am</p>
+          <!-- ==== EDIT ME: your name ==== -->
+          <h1 class="hero__title">Vikitha A S</h1>
+          <p class="hero__role">
+            <!-- ==== EDIT ME: remove the <span> below and just type your role ==== -->
+            <span class="type-wrap" id="typeWrap" aria-hidden="true"></span>
+            <span class="sr-only">AI/ML Student</span>
+          </p>
+          <!-- ==== EDIT ME: short intro ==== -->
+          <p class="hero__intro">
+            I'm a 3rd-year AI/ML student and budding developer, currently learning
+            machine learning while building practical projects with Python, C, and
+            the web stack. Every week I learn something new — and that's what I love.
+          </p>
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary">View My Work
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#contact" class="btn btn--outline">Contact Me</a>
+          </div>
+          <div class="hero__stats">
+            <div class="stat">
+              <span class="stat__value" data-count="1">0</span><span class="stat__plus">+</span>
+              <span class="stat__label">Year Experience</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" data-count="12">0</span><span class="stat__plus">+</span>
+              <span class="stat__label">Projects Built</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value" data-count="8">0</span><span class="stat__plus">+</span>
+              <span class="stat__label">Tech Learned</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal reveal--delay">
+          <!-- Animated code / skill card -->
+          <div class="code-card" role="img" aria-label="Animated code snippet">
+            <div class="code-card__bar">
+              <span class="dot dot--red"></span>
+              <span class="dot dot--yellow"></span>
+              <span class="dot dot--green"></span>
+              <span class="code-card__title">app.py</span>
+            </div>
+            <pre class="code-card__body"><code><span class="c-key">from</span> flask <span class="c-key">import</span> Flask
+
+app = Flask(__name__)
+
+<span class="c-key">@</span>app.route(<span class="c-str">'/'</span>)
+<span class="c-key">def</span> home():
+    <span class="c-key">return</span> <span class="c-str">'Hello, world!'</span>
+
+<span class="c-key">if</span> __name__ == <span class="c-str">'__main__'</span>:
+    app.run(
+        debug=<span class="c-key">True</span>
+    )
+<span class="c-cursor" aria-hidden="true">▋</span></code></pre>
+          </div>
+
+          <img class="hero__avatar" src="assets/avatar.svg" alt="Illustration of a developer working on machine learning" width="380" height="380" />
+
+          <div class="floating-chip floating-chip--one" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4c0 1.6-.9 3-2.3 3.7L15 14h-6l1.3-4.3A3.9 3.9 0 0 1 8 6a4 4 0 0 1 4-4Z"/><path d="M9 18h6M10 22h4"/></svg>
+            AI
+          </div>
+          <div class="floating-chip floating-chip--two" aria-hidden="true">Python</div>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll to About section">
+        <span class="hero__scroll-mouse"><span></span></span>
+        <span class="hero__scroll-text">Scroll</span>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section section-pad" id="about">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__tag">About Me</span>
+          <h2 class="section__title">Turning curiosity into <span class="text-accent">code</span></h2>
+        </header>
+
+        <div class="about__grid">
+          <div class="about__media reveal">
+            <!-- ==== EDIT ME: swap with your own photo for a professional look ==== -->
+            <div class="about__frame">
+              <img src="assets/profile.svg" alt="Portrait illustration of Vikitha A S" width="400" height="480" loading="lazy" />
+            </div>
+            <div class="about__badge" aria-hidden="true">
+              <span class="about__badge-emoji">🌱</span>
+              <span>Learning, building, growing everyday</span>
+            </div>
+          </div>
+
+          <div class="about__body reveal reveal--delay">
+            <!-- ==== EDIT ME: short biography ==== -->
+            <p>
+              Hi! I'm <strong>Vikitha A S</strong>, a <strong>3rd-year AI/ML student</strong> based in
+              <strong>Bangalore, India</strong>, studying at Aditya College of Engineering and
+              Technology. I'm still learning machine learning, and I'm enjoying every
+              step of the journey.
+            </p>
+            <p>
+              So far I've built a solid foundation in <strong>Python</strong>, <strong>C</strong>, and
+              <strong>full-stack development</strong> — building things like library systems, web apps,
+              and APIs. My current focus is understanding ML fundamentals and growing
+              into someone who can turn ideas into real, working products.
+            </p>
+            <p>
+              Outside of academics, I love participating in hackathons, learning front-end
+              and back-end skills hands-on, and picking up something new every single day.
+            </p>
+
+            <ul class="about__highlights">
+              <li><span>🌱</span> Currently learning Machine Learning fundamentals</li>
+              <li><span>🖥️</span> Comfortable with Python, C &amp; full-stack web</li>
+              <li><span>💡</span> Love building and breaking things to learn</li>
+            </ul>
+
+            <a href="assets/resume.pdf" download class="btn btn--primary">
+              Download Resume
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section section-pad section--alt" id="skills">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__tag">Skills</span>
+          <h2 class="section__title">My tech <span class="text-accent">toolbox</span></h2>
+          <p class="section__sub">My strengths today, plus what I'm currently learning on my journey.</p>
+        </header>
+
+        <!-- ==== EDIT ME: add/edit skills here ==== -->
+        <div class="skills__grid">
+          <!-- Machine Learning -->
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon skill-card__icon--violet">🌱</span>
+              <h3>Machine Learning <span class="skill-card__hint">(learning)</span></h3>
+            </div>
+            <ul class="skill-list">
+              <li><span class="skill-badge skill-badge--learning">Python</span></li>
+              <li><span class="skill-badge skill-badge--learning">pandas &amp; NumPy</span></li>
+              <li><span class="skill-badge skill-badge--learning">Scikit-learn</span></li>
+              <li><span class="skill-badge skill-badge--learning">TensorFlow</span></li>
+              <li><span class="skill-badge skill-badge--learning">PyTorch</span></li>
+              <li><span class="skill-badge skill-badge--learning">ML Essentials</span></li>
+            </ul>
+          </article>
+
+          <!-- Programming -->
+          <article class="skill-card reveal reveal--delay-1">
+            <div class="skill-card__head">
+              <span class="skill-card__icon skill-card__icon--blue">💻</span>
+              <h3>Programming</h3>
+            </div>
+            <ul class="skill-list">
+              <li><span class="skill-badge">Python</span></li>
+              <li><span class="skill-badge">C</span></li>
+              <li><span class="skill-badge">C++</span></li>
+              <li><span class="skill-badge">JavaScript</span></li>
+              <li><span class="skill-badge">HTML / CSS</span></li>
+              <li><span class="skill-badge">SQL</span></li>
+            </ul>
+          </article>
+
+          <!-- Full-Stack Development -->
+          <article class="skill-card reveal reveal--delay-2">
+            <div class="skill-card__head">
+              <span class="skill-card__icon skill-card__icon--pink">🧩</span>
+              <h3>Full-Stack Development</h3>
+            </div>
+            <ul class="skill-list">
+              <li><span class="skill-badge">React</span></li>
+              <li><span class="skill-badge">Node.js</span></li>
+              <li><span class="skill-badge">Flask</span></li>
+              <li><span class="skill-badge">REST APIs</span></li>
+              <li><span class="skill-badge">Bootstrap</span></li>
+              <li><span class="skill-badge">Responsive Design</span></li>
+            </ul>
+          </article>
+
+          <!-- Data & Databases -->
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon skill-card__icon--green">🗄️</span>
+              <h3>Data &amp; Databases</h3>
+            </div>
+            <ul class="skill-list">
+              <li><span class="skill-badge">MySQL</span></li>
+              <li><span class="skill-badge">MongoDB</span></li>
+              <li><span class="skill-badge">SQLite</span></li>
+              <li><span class="skill-badge">PostgreSQL</span></li>
+              <li><span class="skill-badge">Excel</span></li>
+              <li><span class="skill-badge">Data Viz</span></li>
+            </ul>
+          </article>
+
+          <!-- Tools -->
+          <article class="skill-card reveal">
+            <div class="skill-card__head">
+              <span class="skill-card__icon skill-card__icon--amber">🛠️</span>
+              <h3>Tools</h3>
+            </div>
+            <ul class="skill-list">
+              <li><span class="skill-badge">Git / GitHub</span></li>
+              <li><span class="skill-badge">VS Code</span></li>
+              <li><span class="skill-badge">Jupyter</span></li>
+              <li><span class="skill-badge">Colab</span></li>
+              <li><span class="skill-badge">Postman</span></li>
+              <li><span class="skill-badge">Linux</span></li>
+            </ul>
+          </article>
+
+          <!-- Other skills -->
+          <article class="skill-card reveal reveal--delay-1">
+            <div class="skill-card__head">
+              <span class="skill-card__icon skill-card__icon--pink">✨</span>
+              <h3>Other Skills</h3>
+            </div>
+            <ul class="skill-list">
+              <li><span class="skill-badge">Problem Solving</span></li>
+              <li><span class="skill-badge">Communication</span></li>
+              <li><span class="skill-badge">Teamwork</span></li>
+              <li><span class="skill-badge">Research</span></li>
+              <li><span class="skill-badge">Writing</span></li>
+              <li><span class="skill-badge">Presentation</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section section-pad" id="projects">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__tag">Projects</span>
+          <h2 class="section__title">Things I've <span class="text-accent">built</span></h2>
+          <p class="section__sub">A few projects that showcase my skills in AI, ML and full-stack problem solving.</p>
+        </header>
+
+        <!-- ==== EDIT ME: replace these with your own project links & descriptions ==== -->
+        <div class="projects__grid">
+          <article class="project card reveal">
+            <div class="project__media">
+              <img src="assets/project-1.svg" alt="Disaster Management System interface" loading="lazy" />
+              <div class="project__links">
+                <!-- EDIT ME: replace with your real repo URL when available -->
+                <a class="btn btn--sm btn--primary" href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.27-5.23-5.65 0-1.25.45-2.27 1.19-3.07-.12-.29-.52-1.45.11-3.02 0 0 .97-.31 3.18 1.17a11.1 11.1 0 0 1 5.8 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.57.23 2.73.11 3.02.74.8 1.19 1.82 1.19 3.07 0 4.39-2.69 5.36-5.25 5.64.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+                  Code
+                </a>
+                <a class="btn btn--sm btn--outline" href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>
+                  Live Demo
+                </a>
+              </div>
+            </div>
+            <div class="project__body">
+              <h3>Disaster Management System</h3>
+              <p>A platform to report and track disasters in real time, coordinate rescue efforts, and keep affected communities informed with live alerts. Built and presented with my team at the Smart India Hackathon.</p>
+              <div class="project__tags">
+                <span>Python</span><span>Flask</span><span>MySQL</span><span>REST API</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project card reveal reveal--delay-1">
+            <div class="project__media">
+              <img src="assets/project-2.svg" alt="Smart Traffic System interface" loading="lazy" />
+              <div class="project__links">
+                <a class="btn btn--sm btn--primary" href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.27-5.23-5.65 0-1.25.45-2.27 1.19-3.07-.12-.29-.52-1.45.11-3.02 0 0 .97-.31 3.18 1.17a11.1 11.1 0 0 1 5.8 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.57.23 2.73.11 3.02.74.8 1.19 1.82 1.19 3.07 0 4.39-2.69 5.36-5.25 5.64.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+                  Code
+                </a>
+                <a class="btn btn--sm btn--outline" href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>
+                  Live Demo
+                </a>
+              </div>
+            </div>
+            <div class="project__body">
+              <h3>Smart Traffic System</h3>
+              <p>An intelligent traffic-monitoring solution that analyzes live camera feeds to detect congestion and vehicles for smarter signal control. Built at the SJCIT-AVINYA 2.0 hackathon.</p>
+              <div class="project__tags">
+                <span>Python</span><span>OpenCV</span><span>TensorFlow</span><span>YOLO</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project card reveal reveal--delay-2">
+            <div class="project__media">
+              <img src="assets/project-3.svg" alt="Prompt-X AI Generator interface" loading="lazy" />
+              <div class="project__links">
+                <a class="btn btn--sm btn--primary" href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.27-5.23-5.65 0-1.25.45-2.27 1.19-3.07-.12-.29-.52-1.45.11-3.02 0 0 .97-.31 3.18 1.17a11.1 11.1 0 0 1 5.8 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.57.23 2.73.11 3.02.74.8 1.19 1.82 1.19 3.07 0 4.39-2.69 5.36-5.25 5.64.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+                  Code
+                </a>
+                <a class="btn btn--sm btn--outline" href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>
+                  Live Demo
+                </a>
+              </div>
+            </div>
+            <div class="project__body">
+              <h3>Prompt-X AI Generator</h3>
+              <p>An AI content generator with a clean UI that creates prompts, text, and ideas using the OpenAI API — built for students and creators. Presented at CMRIT's Nexgen Convergence.</p>
+              <div class="project__tags">
+                <span>React</span><span>Python</span><span>FastAPI</span><span>OpenAI API</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project card reveal">
+            <div class="project__media">
+              <img src="assets/project-4.svg" alt="Library Management System interface" loading="lazy" />
+              <div class="project__links">
+                <a class="btn btn--sm btn--primary" href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.27-5.23-5.65 0-1.25.45-2.27 1.19-3.07-.12-.29-.52-1.45.11-3.02 0 0 .97-.31 3.18 1.17a11.1 11.1 0 0 1 5.8 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.57.23 2.73.11 3.02.74.8 1.19 1.82 1.19 3.07 0 4.39-2.69 5.36-5.25 5.64.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+                  Code
+                </a>
+                <a class="btn btn--sm btn--outline" href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>
+                  Live Demo
+                </a>
+              </div>
+            </div>
+            <div class="project__body">
+              <h3>Library Management System</h3>
+              <p>A full CRUD application to manage books, members, and borrowing records — with search, filters, and a simple dashboard.</p>
+              <div class="project__tags">
+                <span>Python</span><span>Django</span><span>SQLite</span><span>Bootstrap</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="project card reveal reveal--delay-1">
+            <div class="project__media">
+              <img src="assets/project-5.svg" alt="Fake News Detection interface" loading="lazy" />
+              <div class="project__links">
+                <a class="btn btn--sm btn--primary" href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.27-5.23-5.65 0-1.25.45-2.27 1.19-3.07-.12-.29-.52-1.45.11-3.02 0 0 .97-.31 3.18 1.17a11.1 11.1 0 0 1 5.8 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.57.23 2.73.11 3.02.74.8 1.19 1.82 1.19 3.07 0 4.39-2.69 5.36-5.25 5.64.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+                  Code
+                </a>
+                <a class="btn btn--sm btn--outline" href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></svg>
+                  Live Demo
+                </a>
+              </div>
+            </div>
+            <div class="project__body">
+              <h3>Fake News Detection</h3>
+              <p>An NLP-based classifier that detects whether a news article is real or fake, using text preprocessing and ML models.</p>
+              <div class="project__tags">
+                <span>Python</span><span>NLP</span><span>Scikit-learn</span><span>LSTM</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="section__cta reveal">
+          <a class="btn btn--outline btn--lg" href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.27-5.23-5.65 0-1.25.45-2.27 1.19-3.07-.12-.29-.52-1.45.11-3.02 0 0 .97-.31 3.18 1.17a11.1 11.1 0 0 1 5.8 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.57.23 2.73.11 3.02.74.8 1.19 1.82 1.19 3.07 0 4.39-2.69 5.36-5.25 5.64.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            View all projects on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE / EDUCATION ============ -->
+    <section class="section section-pad section--alt" id="experience">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__tag">Experience &amp; Education</span>
+          <h2 class="section__title">My <span class="text-accent">journey</span> so far</h2>
+        </header>
+
+        <!-- ==== EDIT ME: your timeline entries ==== -->
+        <div class="timeline">
+          <div class="timeline__item reveal">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="timeline__card card">
+              <span class="timeline__date">2023 — Present</span>
+              <h3>B.E. in Artificial Intelligence &amp; Machine Learning</h3>
+              <p class="timeline__org">Aditya College of Engineering and Technology</p>
+              <p>Pursuing my degree with a focus on machine learning, deep learning and data science. Currently maintaining a strong academic record while building projects.</p>
+            </article>
+          </div>
+
+          <div class="timeline__item reveal reveal--delay-1">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="timeline__card card">
+              <span class="timeline__date">2025</span>
+              <h3>Smart India Hackathon</h3>
+              <p class="timeline__org">National-level hackathon</p>
+              <p>Built and presented the Disaster Management System with my team — a platform for real-time disaster reporting, rescue coordination, and community alerts.</p>
+            </article>
+          </div>
+
+          <div class="timeline__item reveal reveal--delay-2">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="timeline__card card">
+              <span class="timeline__date">2025</span>
+              <h3>CMRIT — Nexgen Convergence</h3>
+              <p class="timeline__org">Inter-college hackathon</p>
+              <p>Built "Prompt-X", an AI prompt generator with a clean, friendly UI for students and creators, and presented it live.</p>
+            </article>
+          </div>
+
+          <div class="timeline__item reveal">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="timeline__card card">
+              <span class="timeline__date">2025</span>
+              <h3>SJCIT — AVINYA 2.0</h3>
+              <p class="timeline__org">College tech fest hackathon</p>
+              <p>Worked with a team to build the Smart Traffic System, a computer-vision based solution for congestion detection and smarter signal control.</p>
+            </article>
+          </div>
+
+          <div class="timeline__item reveal">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="timeline__card card">
+              <span class="timeline__date">2022 — 2024</span>
+              <h3>PUC (Pre-University) — PCMB</h3>
+              <p class="timeline__org">Reddy Jana Sangha PU College, Koramangala, Bangalore</p>
+              <p>Completed pre-university studies with <strong>Physics, Chemistry, Mathematics and Biology (PCMB)</strong>, building a strong foundation in maths and science that later helped me get into AI/ML engineering.</p>
+            </article>
+          </div>
+
+          <div class="timeline__item reveal">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="timeline__card card">
+              <span class="timeline__date">2022</span>
+              <h3>SSLC (10th Grade)</h3>
+              <p class="timeline__org">Oxford Public School, Bommanahalli, Bangalore</p>
+              <p>Completed secondary school education with an outstanding score of <strong>94%</strong>.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section class="section section-pad" id="achievements">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__tag">Achievements</span>
+          <h2 class="section__title">Certifications &amp; <span class="text-accent">wins</span></h2>
+        </header>
+
+        <!-- ==== EDIT ME: add/edit your achievements ==== -->
+        <div class="achievements__grid">
+          <article class="achievement card reveal">
+            <span class="achievement__icon">🏆</span>
+            <h3>Smart India Hackathon</h3>
+            <p class="achievement__meta">Participation · 2025</p>
+            <p>Built and presented the Disaster Management System with my team at India's flagship national hackathon.</p>
+            <p class="achievement__link"><a class="btn btn--sm btn--ghost" href="assets/certificates/smart-india-hackathon.pdf" target="_blank" rel="noopener noreferrer">View Certificate</a></p>
+          </article>
+
+          <article class="achievement card reveal reveal--delay-1">
+            <span class="achievement__icon">🤖</span>
+            <h3>CMRIT — Nexgen Convergence</h3>
+            <p class="achievement__meta">Participation · 2025</p>
+            <p>Presented "Prompt-X", my AI prompt generator, at CMRIT's inter-college innovation fest.</p>
+            <p class="achievement__link"><a class="btn btn--sm btn--ghost" href="assets/certificates/cmrit-nexgen-convergence.pdf" target="_blank" rel="noopener noreferrer">View Certificate</a></p>
+          </article>
+
+          <article class="achievement card reveal reveal--delay-2">
+            <span class="achievement__icon">🚦</span>
+            <h3>SJCIT — AVINYA 2.0</h3>
+            <p class="achievement__meta">Participation · 2025</p>
+            <p>Built the Smart Traffic System with my team at the SJCIT tech-fest hackathon.</p>
+            <p class="achievement__link"><a class="btn btn--sm btn--ghost" href="assets/certificates/sjcit-avinya-2.0.pdf" target="_blank" rel="noopener noreferrer">View Certificate</a></p>
+          </article>
+
+          <article class="achievement card reveal">
+            <span class="achievement__icon">🧬</span>
+            <h3>Carnival 2025</h3>
+            <p class="achievement__meta">Clinical Research Automation &amp; Innovation · Academia meets Industry</p>
+            <p>Participated and delivered a PPT presentation on "Sudden Medical Protocol" at the Carnival 2025 event.</p>
+            <p class="achievement__link"><a class="btn btn--sm btn--ghost" href="assets/certificates/carnival-2025.pdf" target="_blank" rel="noopener noreferrer">View Certificate</a></p>
+          </article>
+
+          <article class="achievement card reveal reveal--delay-1">
+            <span class="achievement__icon">📜</span>
+            <h3>Diploma in Basic Computer Applications</h3>
+            <p class="achievement__meta">Certification</p>
+            <p>Completed a foundational certification covering computer fundamentals and essential office applications.</p>
+            <p class="achievement__link"><a class="btn btn--sm btn--ghost" href="assets/certificates/diploma-basic-computer-applications.pdf" target="_blank" rel="noopener noreferrer">View Certificate</a></p>
+          </article>
+
+          <article class="achievement card reveal reveal--delay-2">
+            <span class="achievement__icon">🧾</span>
+            <h3>Diploma in Basic Accounting</h3>
+            <p class="achievement__meta">Certification</p>
+            <p>Completed a certification in basic accounting principles and practices.</p>
+            <p class="achievement__link"><a class="btn btn--sm btn--ghost" href="assets/certificates/diploma-basic-accounting.pdf" target="_blank" rel="noopener noreferrer">View Certificate</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section-pad section--alt" id="contact">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="section__tag">Contact</span>
+          <h2 class="section__title">Let's build something <span class="text-accent">together</span></h2>
+          <p class="section__sub">Have a project, internship, or just want to say hi? My inbox is always open.</p>
+        </header>
+
+        <div class="contact__grid">
+          <!-- ==== EDIT ME: your contact details ==== -->
+          <div class="contact__info reveal">
+            <a class="contact__row" href="mailto:gowdavikitha886@gmail.com">
+              <span class="contact__icon">📧</span>
+              <div>
+                <span class="contact__label">Email</span>
+                <span class="contact__value">gowdavikitha886@gmail.com</span>
+              </div>
+            </a>
+            <a class="contact__row" href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer">
+              <span class="contact__icon">👩‍💻</span>
+              <div>
+                <span class="contact__label">GitHub</span>
+                <span class="contact__value">github.com/gowdavikitha886-hue</span>
+              </div>
+            </a>
+            <a class="contact__row" href="https://www.linkedin.com/in/vikitha-gowda-7420b62ba" target="_blank" rel="noopener noreferrer">
+              <span class="contact__icon">💼</span>
+              <div>
+                <span class="contact__label">LinkedIn</span>
+                <span class="contact__value">linkedin.com/in/vikitha-gowda-7420b62ba</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- ==== EDIT ME: form posts to your email via the address in script.js ==== -->
+          <form class="contact__form card reveal reveal--delay-1" id="contactForm" novalidate>
+            <div class="field">
+              <label for="contactName">Name</label>
+              <input type="text" id="contactName" name="name" placeholder="Your name" required autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" name="email" placeholder="gowdavikitha886@gmail.com" required autocomplete="email" />
+            </div>
+            <div class="field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="5" placeholder="Tell me about your idea or opportunity..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--lg">
+              Send Message
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
+            <p class="form__hint">The form opens your email app pre-filled — or wire it to a service like Formspree if you prefer.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer section-pad" id="footer">
+    <div class="container footer__inner">
+      <a href="#home" class="footer__brand">Vikitha<span class="text-accent">.</span></a>
+      <p class="footer__tagline">AI/ML student and full-stack developer in the making.</p>
+      <!-- ==== EDIT ME: social links ==== -->
+      <div class="footer__socials">
+        <a href="https://github.com/gowdavikitha886-hue" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.27-5.23-5.65 0-1.25.45-2.27 1.19-3.07-.12-.29-.52-1.45.11-3.02 0 0 .97-.31 3.18 1.17a11.1 11.1 0 0 1 5.8 0c2.2-1.48 3.17-1.17 3.17-1.17.63 1.57.23 2.73.11 3.02.74.8 1.19 1.82 1.19 3.07 0 4.39-2.69 5.36-5.25 5.64.41.35.78 1.05.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/vikitha-gowda-7420b62ba" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+        </a>
+        <a href="mailto:gowdavikitha886@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        </a>
+      </div>
+      <p class="footer__copy">© <span id="year">2026</span> Vikitha A S. Crafted with <span class="footer__heart">♥</span> and lots of coffee.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
