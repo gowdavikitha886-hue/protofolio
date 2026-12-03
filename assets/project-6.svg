@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#221428"/>
+      <stop offset="1" stop-color="#100a16"/>
+    </linearGradient>
+    <radialGradient id="gl6" cx="0.5" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#ec4899" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ec4899" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#bg6)"/>
+  <circle cx="320" cy="150" r="280" fill="url(#gl6)"/>
+
+  <rect x="60" y="40" width="520" height="300" rx="16" fill="#160f1e" stroke="#3a2340" stroke-width="2"/>
+  <rect x="60" y="40" width="520" height="44" rx="16" fill="#1e1428"/>
+  <rect x="60" y="70" width="520" height="14" fill="#1e1428"/>
+  <circle cx="86" cy="62" r="6" fill="#ff5f57"/>
+  <circle cx="104" cy="62" r="6" fill="#febc2e"/>
+  <circle cx="122" cy="62" r="6" fill="#28c840"/>
+  <text x="320" y="66" font-family="Arial, sans-serif" font-size="13" fill="#9b7ba8" text-anchor="middle">portfolio</text>
+
+  <g>
+    <rect x="88" y="100" width="180" height="10" rx="5" fill="#f472b6"/>
+    <rect x="88" y="122" width="240" height="8" rx="4" fill="#4a2f55"/>
+    <rect x="88" y="142" width="200" height="8" rx="4" fill="#4a2f55"/>
+    <rect x="88" y="168" width="96" height="26" rx="13" fill="#ec4899"/>
+    <rect x="196" y="168" width="96" height="26" rx="13" fill="none" stroke="#a855a0" stroke-width="2"/>
+  </g>
+
+  <g>
+    <circle cx="432" cy="146" r="52" fill="#241633" stroke="#ec4899" stroke-width="2"/>
+    <circle cx="432" cy="128" r="16" fill="#ec4899" opacity="0.9"/>
+    <path d="M404 174 a28 22 0 0 1 56 0 Z" fill="#ec4899" opacity="0.9"/>
+  </g>
+
+  <g>
+    <rect x="88" y="222" width="140" height="86" rx="10" fill="#1d1428" stroke="#3a2340"/>
+    <rect x="104" y="238" width="70" height="8" rx="4" fill="#f472b6"/>
+    <rect x="104" y="258" width="108" height="6" rx="3" fill="#3f2a49"/>
+    <rect x="104" y="274" width="86" height="6" rx="3" fill="#3f2a49"/>
+    <rect x="104" y="290" width="48" height="6" rx="3" fill="#ec4899" opacity="0.7"/>
+  </g>
+
+  <g>
+    <rect x="244" y="222" width="140" height="86" rx="10" fill="#1d1428" stroke="#3a2340"/>
+    <rect x="260" y="238" width="62" height="8" rx="4" fill="#f472b6"/>
+    <rect x="260" y="258" width="108" height="6" rx="3" fill="#3f2a49"/>
+    <rect x="260" y="274" width="76" height="6" rx="3" fill="#3f2a49"/>
+    <rect x="260" y="290" width="48" height="6" rx="3" fill="#ec4899" opacity="0.7"/>
+  </g>
+
+  <g>
+    <rect x="400" y="222" width="140" height="86" rx="10" fill="#1d1428" stroke="#3a2340"/>
+    <rect x="416" y="238" width="58" height="8" rx="4" fill="#f472b6"/>
+    <rect x="416" y="258" width="108" height="6" rx="3" fill="#3f2a49"/>
+    <rect x="416" y="274" width="92" height="6" rx="3" fill="#3f2a49"/>
+    <rect x="416" y="290" width="48" height="6" rx="3" fill="#ec4899" opacity="0.7"/>
+  </g>
+</svg>

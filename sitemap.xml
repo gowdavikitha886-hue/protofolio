@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sitemap.xml - Vikitha A S Portfolio
+  ==== EDIT ME: replace the URLs below with your real domain when published ===
+  ==== EDIT ME: bump lastmod whenever you make significant changes ===
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://gowdavikitha886-hue.github.io/protofolio/</loc>
+    <lastmod>2026-10-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

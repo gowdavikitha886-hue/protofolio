@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">
+  <defs>
+    <linearGradient id="bg14" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141238"/>
+      <stop offset="1" stop-color="#0a091c"/>
+    </linearGradient>
+    <radialGradient id="gl14" cx="0.5" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#bg14)"/>
+  <circle cx="320" cy="150" r="280" fill="url(#gl14)"/>
+  <rect x="60" y="40" width="520" height="300" rx="16" fill="#0f0e24" stroke="#2a2860" stroke-width="2"/>
+  <rect x="60" y="40" width="520" height="44" rx="16" fill="#171638"/>
+  <rect x="60" y="70" width="520" height="14" fill="#171638"/>
+  <circle cx="86" cy="62" r="6" fill="#ff5f57"/>
+  <circle cx="104" cy="62" r="6" fill="#febc2e"/>
+  <circle cx="122" cy="62" r="6" fill="#28c840"/>
+  <text x="320" y="66" font-family="Arial, sans-serif" font-size="13" fill="#9a98d6" text-anchor="middle">study-loop</text>
+  <g>
+    <rect x="88" y="104" width="230" height="14" rx="7" fill="#818cf8"/>
+    <rect x="88" y="128" width="300" height="10" rx="5" fill="#3a3878"/>
+    <rect x="88" y="148" width="260" height="10" rx="5" fill="#3a3878"/>
+    <rect x="88" y="174" width="110" height="32" rx="16" fill="#6366f1"/>
+    <rect x="210" y="174" width="110" height="32" rx="16" fill="none" stroke="#818cf8" stroke-width="2"/>
+  </g>
+  <g>
+    <rect x="88" y="228" width="150" height="90" rx="10" fill="#171638" stroke="#2a2860"/>
+    <circle cx="112" cy="252" r="10" fill="#6366f1"/>
+    <rect x="130" y="246" width="80" height="8" rx="4" fill="#818cf8"/>
+    <rect x="104" y="274" width="116" height="6" rx="3" fill="#3a3878"/>
+    <rect x="104" y="290" width="90" height="6" rx="3" fill="#3a3878"/>
+  </g>
+  <g>
+    <rect x="250" y="228" width="150" height="90" rx="10" fill="#171638" stroke="#2a2860"/>
+    <circle cx="274" cy="252" r="10" fill="#6366f1"/>
+    <rect x="292" y="246" width="80" height="8" rx="4" fill="#818cf8"/>
+    <rect x="266" y="274" width="116" height="6" rx="3" fill="#3a3878"/>
+    <rect x="266" y="290" width="90" height="6" rx="3" fill="#3a3878"/>
+  </g>
+  <g>
+    <rect x="412" y="228" width="150" height="90" rx="10" fill="#171638" stroke="#2a2860"/>
+    <circle cx="436" cy="252" r="10" fill="#6366f1"/>
+    <rect x="454" y="246" width="80" height="8" rx="4" fill="#818cf8"/>
+    <rect x="428" y="274" width="116" height="6" rx="3" fill="#3a3878"/>
+    <rect x="428" y="290" width="90" height="6" rx="3" fill="#3a3878"/>
+  </g>
+</svg>

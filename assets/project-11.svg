@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380">
+  <defs>
+    <linearGradient id="bg11" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a1d0a"/>
+      <stop offset="1" stop-color="#140d05"/>
+    </linearGradient>
+    <radialGradient id="gl11" cx="0.5" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="380" fill="url(#bg11)"/>
+  <circle cx="320" cy="150" r="280" fill="url(#gl11)"/>
+  <rect x="60" y="40" width="520" height="300" rx="16" fill="#1c1408" stroke="#4a3510" stroke-width="2"/>
+  <rect x="60" y="40" width="520" height="44" rx="16" fill="#241a0b"/>
+  <rect x="60" y="70" width="520" height="14" fill="#241a0b"/>
+  <circle cx="86" cy="62" r="6" fill="#ff5f57"/>
+  <circle cx="104" cy="62" r="6" fill="#febc2e"/>
+  <circle cx="122" cy="62" r="6" fill="#28c840"/>
+  <text x="320" y="66" font-family="Arial, sans-serif" font-size="13" fill="#c9a45c" text-anchor="middle">blog</text>
+  <g>
+    <rect x="88" y="104" width="90" height="90" rx="8" fill="#f59e0b" opacity="0.8"/>
+    <rect x="192" y="108" width="160" height="12" rx="6" fill="#fbbf24"/>
+    <rect x="192" y="132" width="240" height="8" rx="4" fill="#5c451c"/>
+    <rect x="192" y="150" width="210" height="8" rx="4" fill="#5c451c"/>
+    <rect x="192" y="168" width="120" height="8" rx="4" fill="#5c451c"/>
+    <rect x="192" y="188" width="70" height="8" rx="4" fill="#f59e0b"/>
+  </g>
+  <g>
+    <rect x="88" y="216" width="140" height="106" rx="10" fill="#241a0b" stroke="#4a3510"/>
+    <rect x="100" y="228" width="116" height="44" rx="6" fill="#f59e0b" opacity="0.35"/>
+    <rect x="100" y="282" width="90" height="8" rx="4" fill="#fbbf24"/>
+    <rect x="100" y="298" width="116" height="6" rx="3" fill="#5c451c"/>
+  </g>
+  <g>
+    <rect x="244" y="216" width="140" height="106" rx="10" fill="#241a0b" stroke="#4a3510"/>
+    <rect x="256" y="228" width="116" height="44" rx="6" fill="#f59e0b" opacity="0.35"/>
+    <rect x="256" y="282" width="90" height="8" rx="4" fill="#fbbf24"/>
+    <rect x="256" y="298" width="116" height="6" rx="3" fill="#5c451c"/>
+  </g>
+  <g>
+    <rect x="400" y="216" width="140" height="106" rx="10" fill="#241a0b" stroke="#4a3510"/>
+    <rect x="412" y="228" width="116" height="44" rx="6" fill="#f59e0b" opacity="0.35"/>
+    <rect x="412" y="282" width="90" height="8" rx="4" fill="#fbbf24"/>
+    <rect x="412" y="298" width="116" height="6" rx="3" fill="#5c451c"/>
+  </g>
+</svg>

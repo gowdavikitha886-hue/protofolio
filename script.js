@@ -13,7 +13,10 @@ const CONFIG = {
   // Where the contact form sends messages (open your email app pre-filled).
   contactEmail: "gowdavikitha886@gmail.com",
   typeSpeed: 70,
-  typePause: 1600
+  typePause: 1600,
+  // How far down the page before the back-to-top button appears.
+  toTopOffset: 420,
+  toastDuration: 2400
 };
 
 /* ---------------- Helpers ---------------- */
@@ -23,10 +26,15 @@ const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 /* ---------------- Header: scrolled state ---------------- */
 const nav = $("#nav");
 const progress = $("#scrollProgress");
+const toTop = $("#toTop");
 
 function onScroll() {
   const y = window.scrollY;
   nav.classList.toggle("is-scrolled", y > 10);
+
+  if (toTop) {
+    toTop.classList.toggle("is-visible", y > CONFIG.toTopOffset);
+  }
 
   const total = document.documentElement.scrollHeight - window.innerHeight;
   if (total > 0) {
@@ -239,6 +247,260 @@ if (form) {
   });
 }
 
+/* ---------------- Back to top ---------------- */
+if (toTop) {
+  toTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+/* ---------------- Light / dark theme ---------------- */
+const themeToggle = $("#themeToggle");
+const root = document.documentElement;
+
+function currentTheme() {
+  return root.getAttribute("data-theme") === "light" ? "light" : "dark";
+}
+
+function applyTheme(theme, persist) {
+  root.setAttribute("data-theme", theme);
+
+  if (themeToggle) {
+    const isLight = theme === "light";
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+    themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+  }
+
+  if (persist) {
+    try {
+      localStorage.setItem("theme", theme);
+    } catch (e) {
+      /* private browsing: ignore */
+    }
+  }
+}
+
+function applyThemeAnimated(theme, persist) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!document.startViewTransition || reduceMotion || !themeToggle) {
+    applyTheme(theme, persist);
+    return;
+  }
+
+  const rect = themeToggle.getBoundingClientRect();
+  const x = rect.left + rect.width / 2;
+  const y = rect.top + rect.height / 2;
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  const transition = document.startViewTransition(() => applyTheme(theme, persist));
+
+  transition.ready
+    .then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${radius}px at ${x}px ${y}px)`
+          ]
+        },
+        {
+          duration: 620,
+          easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          pseudoElement: "::view-transition-new(root)"
+        }
+      );
+    })
+    .catch(() => {});
+}
+
+if (themeToggle) {
+  applyTheme(currentTheme(), false);
+
+  themeToggle.addEventListener("click", () => {
+    applyThemeAnimated(currentTheme() === "light" ? "dark" : "light", true);
+  });
+
+  // Follow the OS setting only while the visitor has not chosen a theme.
+  const scheme = window.matchMedia("(prefers-color-scheme: light)");
+  const onSchemeChange = (e) => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem("theme");
+    } catch (err) {
+      /* ignore */
+    }
+    if (!saved) applyTheme(e.matches ? "light" : "dark", false);
+  };
+
+  if (scheme.addEventListener) scheme.addEventListener("change", onSchemeChange);
+  else if (scheme.addListener) scheme.addListener(onSchemeChange);
+}
+
+/* ---------------- Project filter + search ---------------- */
+const projectGrid = $("#projectsGrid");
+const filterChips = $$(".filter-chip");
+const searchInput = $("#projectSearch");
+const emptyState = $("#projectEmpty");
+
+if (projectGrid && filterChips.length) {
+  const projects = $$(".project", projectGrid).map((el) => ({
+    el,
+    cats: (el.dataset.cats || "").split(/\s+/).filter(Boolean),
+    haystack: [
+      $("h3", el),
+      $(".project__body p", el),
+      $(".project__tags", el)
+    ]
+      .filter(Boolean)
+      .map((node) => node.textContent)
+      .join(" ")
+      .toLowerCase()
+  }));
+
+  let activeFilter = "all";
+
+  function renderProjects() {
+    const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    let visible = 0;
+
+    projects.forEach(({ el, cats, haystack }) => {
+      const matchesFilter = activeFilter === "all" || cats.includes(activeFilter);
+      const matchesQuery = !query || haystack.includes(query);
+      const show = matchesFilter && matchesQuery;
+
+      el.hidden = !show;
+      if (show) visible++;
+    });
+
+    if (emptyState) emptyState.hidden = visible !== 0;
+  }
+
+  filterChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      activeFilter = chip.dataset.filter || "all";
+
+      filterChips.forEach((other) => {
+        const isActive = other === chip;
+        other.classList.toggle("is-active", isActive);
+        other.setAttribute("aria-pressed", String(isActive));
+      });
+
+      renderProjects();
+    });
+  });
+
+  if (searchInput) {
+    let debounce;
+    searchInput.addEventListener("input", () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(renderProjects, 120);
+    });
+  }
+
+  renderProjects();
+}
+
+/* ---------------- Copy to clipboard + toast ---------------- */
+const toast = $("#toast");
+const toastText = $("#toastText");
+let toastTimer;
+
+function showToast(message) {
+  if (!toast) return;
+  if (toastText) toastText.textContent = message;
+
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), CONFIG.toastDuration);
+}
+
+function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+
+  // Fallback for file:// and older browsers.
+  return new Promise((resolve, reject) => {
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+    helper.select();
+
+    try {
+      document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+    } catch (err) {
+      reject(err);
+    } finally {
+      document.body.removeChild(helper);
+    }
+  });
+}
+
+$$("[data-copy]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const value = btn.dataset.copy;
+    try {
+      await copyText(value);
+      showToast("Copied to clipboard");
+    } catch (err) {
+      showToast(`Copy failed - please email ${value} directly`);
+    }
+  });
+});
+
+/* ---------------- Print resume ---------------- */
+const printBtn = $("#printResume");
+if (printBtn) {
+  printBtn.addEventListener("click", () => window.print());
+}
+
 /* ---------------- Footer year ---------------- */
 const yearEl = $("#year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+/* ---------------- Staggered card reveals ---------------- */
+const staggerGroups = $$(".projects__grid, .skills__grid, .achievements__grid, .testimonials__grid, .timeline");
+
+staggerGroups.forEach((group) => {
+  const items = Array.from(group.children).filter((el) => el.classList.contains("reveal"));
+  items.forEach((el, i) => {
+    el.style.transitionDelay = `${Math.min(i * 55, 550)}ms`;
+  });
+});
+
+/* ---------------- Hero pointer spotlight ---------------- */
+const hero = $(".hero");
+
+if (hero && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  hero.addEventListener("pointermove", (e) => {
+    const rect = hero.getBoundingClientRect();
+    hero.style.setProperty("--hero-x", `${e.clientX - rect.left}px`);
+    hero.style.setProperty("--hero-y", `${e.clientY - rect.top}px`);
+  });
+}
+
+/* ---------------- Button ripple ---------------- */
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".btn");
+  if (!btn) return;
+
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const ripple = document.createElement("span");
+
+  ripple.className = "ripple";
+  ripple.style.width = `${size}px`;
+  ripple.style.height = `${size}px`;
+  ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+  ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+
+  btn.appendChild(ripple);
+  ripple.addEventListener("animationend", () => ripple.remove(), { once: true });
+});

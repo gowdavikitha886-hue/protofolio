@@ -1,0 +1,11 @@
+# robots.txt - Vikitha A S Portfolio
+# https://gowdavikitha886-hue.github.io/protofolio/
+# ==== EDIT ME: replace the sitemap URL with your real domain when published ====
+
+User-agent: *
+Allow: /
+
+# Nothing here is private or behind a login, so the whole site is crawlable.
+Disallow: /assets/certificates/
+
+Sitemap: https://gowdavikitha886-hue.github.io/protofolio/sitemap.xml
